@@ -1,0 +1,11 @@
+name: SeasonSync
+version: 1.0.0
+main: io.ellan.seasonsync.SeasonSyncPlugin
+api-version: '1.21'
+depend: [CustomCrops]
+commands:
+  seasonsync:
+    permission: seasonsync.admin
+permissions:
+  seasonsync.admin:
+    default: op

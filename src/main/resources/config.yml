@@ -1,0 +1,7 @@
+server-id: spawn
+authoritative-server: spawn
+authoritative-world: world
+shared-state-file: ../shared/season-sync.properties
+season-duration-days: 216
+initial-season: SPRING
+refresh-seconds: 30
