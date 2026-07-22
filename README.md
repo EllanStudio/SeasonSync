@@ -1,6 +1,6 @@
 # SeasonSync
 
-SeasonSync 是一个 Paper 插件，用于让多个 Minecraft 服务器共享同一套季节状态。它通过一个共享的属性文件保存季节和周期：指定的权威服务器负责计算并写入状态，其他服务器定期读取该状态，因此所有服务器上的 CustomCrops 都会使用相同季节。
+让多个 Minecraft 服务器共享同一套 CustomCrops 季节状态
 
 ## 功能
 
