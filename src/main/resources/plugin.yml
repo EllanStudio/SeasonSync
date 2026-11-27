@@ -3,6 +3,7 @@ version: ${version}
 main: io.ellan.seasonsync.SeasonSyncPlugin
 api-version: '1.21'
 depend: [CustomCrops]
+softdepend: [EllanSeasons]
 commands:
   seasonsync:
     permission: seasonsync.admin

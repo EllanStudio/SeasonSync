@@ -26,6 +26,8 @@ public final class SeasonSyncPlugin extends JavaPlugin implements SeasonProvider
     private int seasonDurationDays;
     private volatile Season currentSeason;
     private volatile long currentCycle;
+    private boolean passive;
+    private String providerMode;
 
     @Override
     public void onEnable() {
@@ -37,12 +39,28 @@ public final class SeasonSyncPlugin extends JavaPlugin implements SeasonProvider
         stateFile = getServer().getWorldContainer().toPath().resolve(
                 getConfig().getString("shared-state-file", "../shared/season-sync.properties")).normalize();
         currentSeason = configuredInitialSeason();
+        providerMode = getConfig().getString("provider-mode", "auto");
+        if (!shouldRegisterProvider()) {
+            passive = true;
+            getLogger().info("SeasonSync 进入待命模式：季节来源由 EllanSeasons 提供，本插件不再注册 SeasonProvider。");
+            return;
+        }
         initializeState();
         BukkitCustomCropsPlugin.getInstance().getIntegrationManager().registerSeasonProvider(this);
         long interval = Math.max(5, getConfig().getInt("refresh-seconds", 30)) * 20L;
         Bukkit.getScheduler().runTaskTimer(this, this::refreshState, interval, interval);
         getLogger().info("SeasonSync enabled; authority=" + authoritativeServer + "/" + authoritativeWorld
                 + ", state=" + stateFile + ", season=" + currentSeason);
+    }
+
+    private boolean shouldRegisterProvider() {
+        if (providerMode != null && providerMode.equalsIgnoreCase("always")) {
+            return true;
+        }
+        if (providerMode != null && providerMode.equalsIgnoreCase("never")) {
+            return false;
+        }
+        return !Bukkit.getPluginManager().isPluginEnabled("EllanSeasons");
     }
 
     @Override
@@ -168,6 +186,10 @@ public final class SeasonSyncPlugin extends JavaPlugin implements SeasonProvider
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] arguments) {
+        if (passive) {
+            sender.sendMessage("季节来源由 EllanSeasons 提供，请使用 /season 查看当前季节。");
+            return true;
+        }
         if (!sender.hasPermission("seasonsync.admin")) {
             sender.sendMessage("You do not have permission to manage the shared season.");
             return true;

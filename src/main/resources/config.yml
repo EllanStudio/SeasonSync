@@ -5,3 +5,9 @@ shared-state-file: ../shared/season-sync.properties
 season-duration-days: 216
 initial-season: SPRING
 refresh-seconds: 30
+
+# 季节来源模式：
+#   auto   —— 检测到 EllanSeasons 时交由它提供季节（默认，推荐）
+#   always —— 始终由 SeasonSync 注册季节来源（旧行为）
+#   never  —— 不注册季节来源，本插件只做待命
+provider-mode: auto
